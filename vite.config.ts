@@ -9,7 +9,14 @@ const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   base,
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  // Version affichée dans « À propos » : numéro + commit, pour savoir quelle version tourne sur le téléphone.
+  define: {
+    __APP_VERSION__: JSON.stringify(
+      process.env.GITHUB_SHA
+        ? `${pkg.version} (${process.env.GITHUB_SHA.slice(0, 7)})`
+        : `${pkg.version} (local)`,
+    ),
+  },
   plugins: [
     react(),
     VitePWA({

@@ -103,5 +103,9 @@ export class BggError extends Error {
 }
 
 /** Message à afficher pour n'importe quelle erreur. */
-export const errorMessage = (e: unknown) =>
-  e instanceof BggError ? e.message : 'Oups, quelque chose a coincé. Réessaie ?';
+/** Message à afficher, avec un détail technique court pour comprendre ce qui s'est passé. */
+export const errorMessage = (e: unknown) => {
+  if (e instanceof BggError) return e.status ? `${e.message} (code ${e.status})` : `${e.message} (${e.kind})`;
+  const detail = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+  return `Oups, quelque chose a coincé. Réessaie ? (${detail.slice(0, 120)})`;
+};
