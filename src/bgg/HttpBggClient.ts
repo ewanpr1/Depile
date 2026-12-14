@@ -1,6 +1,6 @@
 import { parseCollection, parsePlays, parseSearch, parseThings } from './parse';
 import { chunk, defaultSleep, fetchTextWithRetry, type RetryOptions } from './retry';
-import type { BggClient, BggThing } from './types';
+import type { BggClient, BggSearchResult, BggThing } from './types';
 
 /** BGG accepte au plus 20 ids par requête /thing (doc BGG_XML_API2, vérifiée en déc. 2026). */
 export const THING_BATCH = 20;
@@ -20,15 +20,26 @@ export class HttpBggClient implements BggClient {
     private readonly sleep = defaultSleep,
   ) {}
 
-  private get(path: string, params: Record<string, string>, signal?: AbortSignal) {
+  private get(path: string, params: Record<string, string>, signal?: AbortSignal, retry: RetryOptions = {}) {
     const url = new URL(`${this.baseUrl.replace(/\/$/, '')}/xmlapi2/${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-    return fetchTextWithRetry(() => fetch(url, { signal }), { ...this.retry, signal });
+    return fetchTextWithRetry(() => fetch(url, { signal }), { ...this.retry, ...retry, signal });
   }
 
+  /** Résultats de recherche déjà obtenus pendant la session (évite de redemander à BGG). */
+  private searchCache = new Map<string, BggSearchResult[]>();
+
   async search(query: string, signal?: AbortSignal) {
-    const xml = await this.get('search', { query, type: 'boardgame' }, signal);
-    return parseSearch(xml);
+    const key = query.trim().toLowerCase();
+    const hit = this.searchCache.get(key);
+    if (hit) return hit;
+    // Recherche interactive : un seul essai. En cas de 429, on affiche tout de suite le délai
+    // plutôt que de réessayer en boucle (chaque essai compterait dans la limite de débit).
+    const xml = await this.get('search', { query, type: 'boardgame' }, signal, { attempts: 1 });
+    const results = parseSearch(xml);
+    if (this.searchCache.size > 100) this.searchCache.clear();
+    this.searchCache.set(key, results);
+    return results;
   }
 
   async getThings(ids: number[], signal?: AbortSignal) {

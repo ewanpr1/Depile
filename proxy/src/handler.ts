@@ -5,7 +5,7 @@ export interface Env {
   BGG_TOKEN: string;
   /** Origine(s) autorisée(s), séparées par des virgules. Ex. : https://moi.github.io */
   ALLOWED_ORIGINS: string;
-  /** Requêtes par minute et par IP (défaut 30). */
+  /** Requêtes vers BGG par minute et par IP, hors cache (défaut 60). */
   RATE_LIMIT_PER_MIN?: string;
 }
 
@@ -21,6 +21,9 @@ export interface Deps {
 export const BGG_ORIGIN = 'https://boardgamegeek.com';
 export const ALLOWED_PATHS = ['/xmlapi2/search', '/xmlapi2/thing', '/xmlapi2/collection', '/xmlapi2/plays'];
 export const THING_TTL = 7 * 24 * 3600; // 7 jours
+export const SEARCH_TTL = 24 * 3600; // 1 jour
+/** Durée de cache par chemin (les autres chemins ne sont jamais mis en cache). */
+const CACHE_TTL: Record<string, number> = { '/xmlapi2/thing': THING_TTL, '/xmlapi2/search': SEARCH_TTL };
 
 /** Limiteur à fenêtre fixe, par clé (IP). En mémoire de l'isolat : une protection de base, pas une garantie. */
 export class RateLimiter {
@@ -78,22 +81,23 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
   const path = url.pathname.replace(/\/+$/, '');
   if (!ALLOWED_PATHS.includes(path)) return text(404, 'Chemin non autorisé', h);
 
-  const ip = req.headers.get('CF-Connecting-IP') ?? 'inconnu';
-  const wait = deps.limiter.check(ip);
-  if (wait > 0) return text(429, 'Trop de requêtes', { ...h, 'Retry-After': String(wait) });
-
   if (!env.BGG_TOKEN) return text(500, 'Jeton BGG non configuré', h);
 
   const target = new URL(path + url.search, BGG_ORIGIN);
   // Clé de cache sans origine ni jeton, paramètres triés.
   target.searchParams.sort();
-  const isThing = path === '/xmlapi2/thing';
+  const ttl = CACHE_TTL[path];
   const cacheKey = new Request(target.toString());
 
-  if (isThing && deps.cache) {
+  if (ttl && deps.cache) {
     const hit = await deps.cache.match(cacheKey);
     if (hit) return withHeaders(hit, { ...h, 'X-Depile-Cache': 'HIT' });
   }
+
+  // La limite ne compte que les requêtes qui partent vraiment vers BGG (pas les réponses en cache).
+  const ip = req.headers.get('CF-Connecting-IP') ?? 'inconnu';
+  const wait = deps.limiter.check(ip);
+  if (wait > 0) return text(429, 'Trop de requêtes', { ...h, 'Retry-After': String(wait) });
 
   let upstream: Response;
   try {
@@ -118,11 +122,11 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
   const retryAfter = upstream.headers.get('Retry-After');
   if (retryAfter) out['Retry-After'] = retryAfter;
 
-  // Seules les réponses /thing complètes (200) sont mises en cache ; 202/429/5xx jamais.
-  if (isThing && upstream.status === 200 && deps.cache) {
+  // Seules les réponses complètes (200) de /thing et /search sont mises en cache ; 202/429/5xx jamais.
+  if (ttl && upstream.status === 200 && deps.cache) {
     const toCache = new Response(body, {
       status: 200,
-      headers: { 'Content-Type': out['Content-Type']!, 'Cache-Control': `public, max-age=${THING_TTL}` },
+      headers: { 'Content-Type': out['Content-Type']!, 'Cache-Control': `public, max-age=${ttl}` },
     });
     const p = deps.cache.put(cacheKey, toCache);
     if (deps.waitUntil) deps.waitUntil(p);

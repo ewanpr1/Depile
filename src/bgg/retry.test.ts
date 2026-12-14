@@ -99,3 +99,25 @@ describe('HttpBggClient', () => {
     expect(sleep).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('HttpBggClient.search', () => {
+  it('un seul essai sur 429, avec le délai dans le message, et cache des résultats', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(res(429, '', { 'Retry-After': '24' }))
+      .mockResolvedValueOnce(
+        res(200, '<items><item id="1"><name type="primary" value="Azul"/></item></items>'),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+    const client = new HttpBggClient('https://proxy.example', {}, async () => {});
+    await expect(client.search('azul')).rejects.toMatchObject({
+      kind: 'rate-limit',
+      message: 'BGG demande de ralentir. Réessaie dans 24 s.',
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await client.search('azul')).toHaveLength(1);
+    expect(await client.search(' Azul ')).toHaveLength(1);
+    vi.unstubAllGlobals();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});

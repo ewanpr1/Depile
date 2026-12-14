@@ -136,3 +136,19 @@ describe('proxy BGG', () => {
     expect((await call('/xmlapi2/search?query=a')).status).toBe(502);
   });
 });
+
+describe('cache de recherche et limite', () => {
+  it('met /search en cache, et les réponses en cache ne comptent pas dans la limite', async () => {
+    const { call, calls, deps } = setup();
+    deps.limiter = new RateLimiter(1);
+    expect((await call('/xmlapi2/search?query=azul&type=boardgame')).status).toBe(200);
+    for (let i = 0; i < 5; i++) {
+      const res = await call('/xmlapi2/search?type=boardgame&query=azul');
+      expect(res.status).toBe(200);
+      expect(res.headers.get('X-Depile-Cache')).toBe('HIT');
+    }
+    expect(calls).toHaveLength(1);
+    // Une nouvelle recherche, elle, part vers BGG et tombe sur la limite.
+    expect((await call('/xmlapi2/search?query=dixit')).status).toBe(429);
+  });
+});

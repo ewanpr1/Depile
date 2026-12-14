@@ -7,8 +7,9 @@ dans l'app** : tout ce qui part sur GitHub Pages est public. Ce petit Worker se 
 - il n'autorise que `GET` sur `/xmlapi2/search`, `/xmlapi2/thing`, `/xmlapi2/collection`, `/xmlapi2/plays`
   (tout le reste → 404) ;
 - il n'accepte que les requêtes venant de ton GitHub Pages (en-tête `Origin`, CORS) ;
-- il met en cache les réponses `/thing` réussies **7 jours** (les fiches de jeux changent peu) ;
-- il limite le débit par IP (30 requêtes/minute par défaut) et relaie les `202`, `429` et `Retry-After` de BGG
+- il met en cache les réponses réussies de `/thing` **7 jours** (les fiches de jeux changent peu) et de
+  `/search` **1 jour** ;
+- il limite le débit par IP (60 requêtes/minute vers BGG par défaut, les réponses en cache ne comptent pas) et relaie les `202`, `429` et `Retry-After` de BGG
   tels quels, pour que l'app réessaie proprement.
 
 Il appelle `https://boardgamegeek.com` (sans `www`).

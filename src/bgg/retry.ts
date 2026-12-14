@@ -36,6 +36,7 @@ export async function fetchTextWithRetry(
   { attempts = 6, baseDelay = 2000, maxDelay = 30_000, sleep = defaultSleep, signal }: RetryOptions = {},
 ): Promise<string> {
   let last = 0;
+  let lastRetryAfter: number | undefined;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     let res: Response;
     try {
@@ -51,8 +52,9 @@ export async function fetchTextWithRetry(
       if (res.status === 404) throw new BggError('not-found', 404);
       throw new BggError('bad-response', res.status);
     }
-    if (attempt === attempts) break;
     const retryAfter = Number(res.headers.get('Retry-After'));
+    lastRetryAfter = retryAfter > 0 ? Math.ceil(retryAfter) : undefined;
+    if (attempt === attempts) break;
     const wait =
       res.status === 429 && retryAfter > 0
         ? Math.min(maxDelay, retryAfter * 1000)
@@ -60,7 +62,7 @@ export async function fetchTextWithRetry(
     await sleep(wait, signal);
   }
   if (last === 202) throw new BggError('queued', 202);
-  if (last === 429) throw new BggError('rate-limit', 429);
+  if (last === 429) throw new BggError('rate-limit', 429, lastRetryAfter);
   throw new BggError('unavailable', last);
 }
 

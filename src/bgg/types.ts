@@ -90,8 +90,14 @@ export class BggError extends Error {
   constructor(
     readonly kind: BggErrorKind,
     readonly status?: number,
+    /** Délai d'attente conseillé (secondes), pour les 429. */
+    readonly retryAfter?: number,
   ) {
-    super(MESSAGES[kind]);
+    super(
+      kind === 'rate-limit' && retryAfter
+        ? `BGG demande de ralentir. Réessaie dans ${retryAfter} s.`
+        : MESSAGES[kind],
+    );
     this.name = 'BggError';
   }
 }

@@ -36,7 +36,7 @@ export function BggSearchPanel({ mode }: { mode: 'jeu' | 'souhait' }) {
   useEffect(() => {
     const q = query.trim();
     abort.current?.abort();
-    if (q.length < 2 || !online) return;
+    if (q.length < 3 || !online) return;
     const ctrl = new AbortController();
     abort.current = ctrl;
     const t = window.setTimeout(async () => {
@@ -47,7 +47,7 @@ export function BggSearchPanel({ mode }: { mode: 'jeu' | 'souhait' }) {
       } catch (e) {
         if (!ctrl.signal.aborted) setState({ kind: 'error', message: errorMessage(e) });
       }
-    }, 500);
+    }, 900);
     return () => {
       window.clearTimeout(t);
       ctrl.abort();
@@ -148,7 +148,7 @@ export function BggSearchPanel({ mode }: { mode: 'jeu' | 'souhait' }) {
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            if (e.target.value.trim().length < 2) setState({ kind: 'idle' });
+            if (e.target.value.trim().length < 3) setState({ kind: 'idle' });
           }}
           placeholder="Ex. : Cascadia"
           autoComplete="off"
