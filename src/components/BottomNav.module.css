@@ -1,0 +1,54 @@
+﻿.nav {
+  position: fixed;
+  z-index: 20;
+  left: calc(var(--safe-left) + 16px);
+  right: calc(var(--safe-right) + 16px);
+  /* Flotte au-dessus de l'indicateur home d'iOS */
+  bottom: calc(var(--safe-bottom) + 12px);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.list {
+  display: flex;
+  gap: 4px;
+  height: var(--nav-h);
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--encre);
+  border-radius: var(--r-pill);
+  box-shadow: 0 6px 0 rgb(29 27 76 / 0.15);
+}
+
+.item {
+  flex: 1;
+  display: flex;
+}
+.itemActive {
+  flex: 1.6;
+}
+
+.tab {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--encre);
+  text-decoration: none;
+  transition: background-color var(--t-press);
+}
+
+.tab:focus-visible {
+  outline-color: var(--soleil);
+  outline-offset: 0;
+}
+
+.active {
+  background: var(--tomate);
+}

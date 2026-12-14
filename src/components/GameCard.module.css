@@ -1,0 +1,55 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--blanc);
+  border: var(--bw-m) solid var(--encre);
+  border-radius: 22px;
+  color: var(--encre);
+  text-decoration: none;
+  transition:
+    transform var(--t-press),
+    box-shadow var(--t-press);
+}
+.card:active {
+  transform: translate(2px, 2px);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+}
+.meta {
+  font-size: var(--fs-label);
+  font-weight: 800;
+  line-height: 18px;
+}
+.plays {
+  font-size: var(--fs-label);
+  line-height: 18px;
+  color: var(--encre-douce);
+}
+.fav {
+  flex-shrink: 0;
+  display: flex;
+}

@@ -1,0 +1,139 @@
+.top {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+}
+.accent {
+  color: var(--tomate);
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.count {
+  padding: 4px 12px;
+  border: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-pill);
+  background: var(--blanc);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.search {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-field);
+  background: var(--blanc);
+  color: var(--encre-douce);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: -4px calc(-1 * var(--gutter));
+  padding: 4px var(--gutter) 6px;
+  scrollbar-width: none;
+}
+
+.resurfaced {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--soleil);
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-m);
+  color: var(--encre);
+  text-decoration: none;
+  transition:
+    transform var(--t-press),
+    box-shadow var(--t-press);
+}
+.resurfaced:active {
+  transform: var(--press);
+  box-shadow: none;
+}
+.resurfaced svg {
+  flex-shrink: 0;
+}
+.resurfacedBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.resurfacedName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.resurfacedText {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sort select {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 28px 0 14px;
+  border: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-pill);
+  background: var(--blanc);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sort span[aria-hidden] {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  font-size: 13px;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}

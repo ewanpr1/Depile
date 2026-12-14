@@ -1,0 +1,73 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--blanc);
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-card);
+}
+.card h2 {
+  font-size: 19px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field input {
+  min-height: 52px;
+  padding: 0 16px;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-field);
+  background: var(--creme);
+  font-size: var(--fs-body);
+}
+.field input:disabled {
+  border-style: dashed;
+  background: var(--desactive);
+}
+
+.fileBtn {
+  align-self: flex-start;
+  cursor: pointer;
+}
+.fileBtn:focus-within {
+  outline: 3px solid var(--tomate);
+  outline-offset: 3px;
+}
+.fileBtn[aria-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-field);
+  font-weight: 600;
+}
+.working {
+  background: var(--soleil-clair);
+}
+.error {
+  background: var(--tomate-clair);
+}
+.done {
+  background: var(--lagon-clair);
+}
+.doneTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+}

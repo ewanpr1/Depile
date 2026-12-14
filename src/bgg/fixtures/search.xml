@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixture /xmlapi2/search?query=...&type=boardgame : catalogue complet, filtré côté mock. -->
+<items total="11" termsofuse="https://boardgamegeek.com/xmlapi/termsofuse">
+  <item type="boardgame" id="230802">
+    <name type="primary" sortindex="1" value="Azul" />
+    <yearpublished value="2017" />
+  </item>
+  <item type="boardgame" id="178900">
+    <name type="primary" sortindex="1" value="Codenames" />
+    <name type="alternate" sortindex="1" value="Nom de code" />
+    <yearpublished value="2015" />
+  </item>
+  <item type="boardgame" id="30549">
+    <name type="primary" sortindex="1" value="Pandemic" />
+    <name type="alternate" sortindex="1" value="Pandémie" />
+    <yearpublished value="2008" />
+  </item>
+  <item type="boardgame" id="148228">
+    <name type="primary" sortindex="1" value="Splendor" />
+    <yearpublished value="2014" />
+  </item>
+  <item type="boardgame" id="39856">
+    <name type="primary" sortindex="1" value="Dixit" />
+    <yearpublished value="2008" />
+  </item>
+  <item type="boardgame" id="822">
+    <name type="primary" sortindex="1" value="Carcassonne" />
+    <yearpublished value="2000" />
+  </item>
+  <item type="boardgame" id="9209">
+    <name type="primary" sortindex="1" value="Ticket to Ride" />
+    <name type="alternate" sortindex="1" value="Les Aventuriers du Rail" />
+    <yearpublished value="2004" />
+  </item>
+  <item type="boardgame" id="36218">
+    <name type="primary" sortindex="1" value="Dominion" />
+    <yearpublished value="2008" />
+  </item>
+  <item type="boardgame" id="295947">
+    <name type="primary" sortindex="1" value="Cascadia" />
+    <yearpublished value="2021" />
+  </item>
+  <item type="boardgame" id="254640">
+    <name type="primary" sortindex="1" value="Just One" />
+    <yearpublished value="2018" />
+  </item>
+  <item type="boardgame" id="92415">
+    <name type="primary" sortindex="1" value="Skull" />
+    <yearpublished value="2011" />
+  </item>
+</items>

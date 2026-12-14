@@ -1,0 +1,87 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bars,
+.unpile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.barRow {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--encre);
+  text-decoration: none;
+}
+.barName {
+  width: 104px;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.barTrack {
+  flex: 1;
+  height: 24px;
+  overflow: hidden;
+  border: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-pill);
+  background: var(--blanc);
+}
+.barFill {
+  display: block;
+  height: 100%;
+  border-right: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-pill);
+}
+.barValue {
+  min-width: 28px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.unpileRow {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: var(--soleil-clair);
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-field);
+  color: var(--encre);
+  text-decoration: none;
+}
+.unpileRow svg {
+  flex-shrink: 0;
+}
+.unpileName {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+}
+.unpileSince {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}

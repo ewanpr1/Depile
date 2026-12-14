@@ -1,0 +1,68 @@
+/* Charte « Pile Pop » — design tokens */
+:root {
+  /* Couleurs */
+  --tomate: #ff5a36;
+  --tomate-clair: #ffd9cf;
+  --soleil: #ffc93c;
+  --soleil-clair: #ffefc2;
+  --lagon: #1fb5a8;
+  --lagon-clair: #cdefeb;
+  --encre: #1d1b4c;
+  --encre-douce: #4a4870;
+  --creme: #fff6e5;
+  --blanc: #ffffff;
+  --desactive: #eee7d8;
+
+  /* Typo */
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-text: 'Nunito', system-ui, sans-serif;
+  --fs-display: 56px;
+  --lh-display: 56px;
+  --fs-t1: 34px;
+  --lh-t1: 38px;
+  --fs-t2: 24px;
+  --lh-t2: 30px;
+  --fs-t3: 20px;
+  --lh-t3: 26px;
+  --fs-body: 17px;
+  --lh-body: 26px;
+  --fs-small: 15px;
+  --lh-small: 22px;
+  --fs-label: 13px;
+  --ls-label: 0.12em;
+
+  /* Rayons */
+  --r-chip: 12px;
+  --r-field: 18px;
+  --r-card: 24px;
+  --r-card-lg: 32px;
+  --r-pill: 999px;
+
+  /* Contours */
+  --bw-s: 2px;
+  --bw-m: 3px;
+  --bw-l: 4px;
+
+  /* Ombres pleines */
+  --shadow-s: 3px 3px 0 var(--encre);
+  --shadow-m: 5px 5px 0 var(--encre);
+  --shadow-l: 10px 10px 0 var(--encre);
+
+  /* Mouvement */
+  --press: translate(5px, 5px);
+  --t-press: 80ms;
+
+  /* Mise en page */
+  --gutter: 20px;
+  --nav-h: 72px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-press: 0ms;
+  }
+}

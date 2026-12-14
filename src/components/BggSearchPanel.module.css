@@ -1,0 +1,138 @@
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--soleil-clair);
+  border: var(--bw-s) dashed var(--encre);
+  border-radius: var(--r-field);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.note svg {
+  flex-shrink: 0;
+}
+
+.panel,
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--blanc);
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-m);
+}
+.title {
+  font-size: 19px;
+}
+
+.field {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-field);
+  background: var(--creme);
+}
+.field:focus-within {
+  outline: 3px solid var(--tomate);
+  outline-offset: 3px;
+}
+.field svg {
+  flex-shrink: 0;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+.field input::placeholder {
+  color: var(--encre-douce);
+}
+
+.status:empty {
+  display: none;
+}
+.error {
+  padding: 10px 12px;
+  background: var(--tomate-clair);
+  border: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-chip);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-field);
+}
+.results li + li {
+  border-top: var(--bw-s) solid var(--encre);
+}
+.result {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 0;
+  background: var(--blanc);
+  text-align: left;
+  cursor: pointer;
+}
+.result:hover {
+  background: var(--soleil-clair);
+}
+.result:focus-visible {
+  outline-offset: -4px;
+}
+.resultName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.previewText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.desire {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}

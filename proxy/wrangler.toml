@@ -1,0 +1,10 @@
+name = "depile-bgg-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Remplace par l'origine de ton GitHub Pages (sans chemin). Plusieurs : séparées par des virgules.
+ALLOWED_ORIGINS = "https://ewanpr1.github.io"
+RATE_LIMIT_PER_MIN = "30"
+
+# Le jeton BGG n'est PAS ici : wrangler secret put BGG_TOKEN

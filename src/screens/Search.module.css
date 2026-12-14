@@ -1,0 +1,198 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.searchField {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-field);
+  background: var(--blanc);
+}
+.searchField:focus-within {
+  outline: 3px solid var(--tomate);
+  outline-offset: 3px;
+}
+.searchField svg {
+  flex-shrink: 0;
+}
+.searchField input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+.searchField input::placeholder {
+  color: var(--encre-douce);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.players button {
+  min-height: 48px;
+  padding: 0;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: 14px;
+  background: var(--blanc);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    transform var(--t-press),
+    box-shadow var(--t-press);
+}
+.players button.on {
+  background: var(--soleil);
+  box-shadow: var(--shadow-s);
+}
+
+.durations {
+  display: flex;
+  overflow: hidden;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-pill);
+  background: var(--blanc);
+}
+.durations button {
+  flex: 1;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: var(--blanc);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+.durations button + button {
+  border-left: var(--bw-s) solid var(--encre);
+}
+.durations button.on {
+  background: var(--soleil);
+}
+.durations button:focus-visible {
+  outline-offset: -5px;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.switch {
+  position: relative;
+  width: 60px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  border: var(--bw-m) solid var(--encre);
+  border-radius: var(--r-pill);
+  background: var(--blanc);
+  cursor: pointer;
+}
+/* Zone de toucher agrandie à 44 px sans changer le dessin. */
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.switchOn {
+  background: var(--lagon);
+}
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border: var(--bw-s) solid var(--encre);
+  border-radius: var(--r-pill);
+  background: var(--blanc);
+  transition: transform 120ms;
+}
+.switchOn .knob {
+  transform: translateX(26px);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cta {
+  width: 100%;
+  min-height: 58px;
+  font-size: 20px;
+}
+.reset {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 16px;
+}
+.results h2 {
+  scroll-margin-top: 16px;
+}
+.count {
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--encre-douce);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  background: var(--soleil-clair);
+  border: var(--bw-m) dashed var(--encre);
+  border-radius: var(--r-card);
+  font-weight: 600;
+}

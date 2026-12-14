@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixture /xmlapi2/collection?username=demo&subtype=boardgame&excludesubtype=boardgameexpansion&stats=1 -->
+<items totalitems="9" termsofuse="https://boardgamegeek.com/xmlapi/termsofuse" pubdate="Sat, 12 Dec 2026 10:00:00 +0000">
+  <item objecttype="thing" objectid="230802" subtype="boardgame" collid="1001">
+    <name sortindex="1">Azul</name>
+    <yearpublished>2017</yearpublished>
+    <image>https://cf.geekdo-images.com/fixture/azul.jpg</image>
+    <thumbnail>https://cf.geekdo-images.com/fixture/azul-thumb.jpg</thumbnail>
+    <stats minplayers="2" maxplayers="4" minplaytime="30" maxplaytime="45" playingtime="45" numowned="200000"><rating value="9" /></stats>
+    <status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>12</numplays>
+  </item>
+  <item objecttype="thing" objectid="178900" subtype="boardgame" collid="1002">
+    <name sortindex="1">Codenames</name>
+    <yearpublished>2015</yearpublished>
+    <stats minplayers="2" maxplayers="8" minplaytime="15" maxplaytime="15" playingtime="15" numowned="150000"><rating value="N/A" /></stats>
+    <status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>9</numplays>
+  </item>
+  <item objecttype="thing" objectid="30549" subtype="boardgame" collid="1003">
+    <name sortindex="1">Pandémie</name>
+    <yearpublished>2008</yearpublished>
+    <stats minplayers="2" maxplayers="4" minplaytime="45" maxplaytime="45" playingtime="45" numowned="200000"><rating value="8" /></stats>
+    <status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>5</numplays>
+  </item>
+  <item objecttype="thing" objectid="148228" subtype="boardgame" collid="1004">
+    <name sortindex="1">Splendor</name>
+    <yearpublished>2014</yearpublished>
+    <stats minplayers="2" maxplayers="4" minplaytime="30" maxplaytime="30" playingtime="30" numowned="120000"><rating value="N/A" /></stats>
+    <status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>16</numplays>
+  </item>
+  <item objecttype="thing" objectid="39856" subtype="boardgame" collid="1005">
+    <name sortindex="1">Dixit</name>
+    <yearpublished>2008</yearpublished>
+    <stats minplayers="3" maxplayers="6" minplaytime="30" maxplaytime="30" playingtime="30" numowned="100000"><rating value="N/A" /></stats>
+    <status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>2</numplays>
+  </item>
+  <item objecttype="thing" objectid="822" subtype="boardgame" collid="1006">
+    <name sortindex="1">Carcassonne</name>
+    <yearpublished>2000</yearpublished>
+    <stats minplayers="2" maxplayers="5" minplaytime="30" maxplaytime="45" playingtime="45" numowned="200000"><rating value="N/A" /></stats>
+    <status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>0</numplays>
+  </item>
+  <item objecttype="thing" objectid="36218" subtype="boardgame" collid="1007">
+    <name sortindex="1">Dominion</name>
+    <yearpublished>2008</yearpublished>
+    <stats minplayers="2" maxplayers="4" minplaytime="30" maxplaytime="30" playingtime="30" numowned="100000"><rating value="N/A" /></stats>
+    <status own="0" prevowned="1" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>4</numplays>
+  </item>
+  <item objecttype="thing" objectid="295947" subtype="boardgame" collid="1008">
+    <name sortindex="1">Cascadia</name>
+    <yearpublished>2021</yearpublished>
+    <stats minplayers="1" maxplayers="4" minplaytime="30" maxplaytime="45" playingtime="45" numowned="80000"><rating value="N/A" /></stats>
+    <status own="0" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="1" wishlist="1" wishlistpriority="1" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>0</numplays>
+  </item>
+  <item objecttype="thing" objectid="254640" subtype="boardgame" collid="1009">
+    <name sortindex="1">Just One</name>
+    <yearpublished>2018</yearpublished>
+    <stats minplayers="3" maxplayers="7" minplaytime="20" maxplaytime="20" playingtime="20" numowned="60000"><rating value="N/A" /></stats>
+    <status own="0" prevowned="0" fortrade="0" want="0" wanttoplay="1" wanttobuy="0" wishlist="1" wishlistpriority="4" preordered="0" lastmodified="2025-03-01 10:00:00" />
+    <numplays>0</numplays>
+  </item>
+</items>

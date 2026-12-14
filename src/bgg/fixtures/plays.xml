@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixture /xmlapi2/plays?username=demo&page=1 -->
+<plays username="demo" userid="1" total="4" page="1" termsofuse="https://boardgamegeek.com/xmlapi/termsofuse">
+  <play id="9001" date="2026-12-10" quantity="2" length="40" incomplete="0" nowinstats="0" location="Maison">
+    <item name="Azul" objecttype="thing" objectid="230802"><subtypes><subtype value="boardgame" /></subtypes></item>
+    <comments>Revanche gagnée</comments>
+  </play>
+  <play id="9002" date="2026-11-28" quantity="1" length="0" incomplete="0" nowinstats="0" location="">
+    <item name="Codenames" objecttype="thing" objectid="178900"><subtypes><subtype value="boardgame" /></subtypes></item>
+  </play>
+  <play id="9003" date="2026-11-02" quantity="1" length="0" incomplete="1" nowinstats="0" location="">
+    <item name="Pandémie" objecttype="thing" objectid="30549"><subtypes><subtype value="boardgame" /></subtypes></item>
+  </play>
+  <play id="9004" date="0000-00-00" quantity="1" length="0" incomplete="0" nowinstats="0" location="">
+    <item name="Dixit" objecttype="thing" objectid="39856"><subtypes><subtype value="boardgame" /></subtypes></item>
+  </play>
+</plays>

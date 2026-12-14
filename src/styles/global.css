@@ -1,0 +1,95 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--creme);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--creme);
+  color: var(--encre);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+h1 {
+  font-size: var(--fs-t1);
+  line-height: var(--lh-t1);
+  font-weight: 700;
+}
+h2 {
+  font-size: var(--fs-t2);
+  line-height: var(--lh-t2);
+  font-weight: 600;
+}
+h3 {
+  font-size: var(--fs-t3);
+  line-height: var(--lh-t3);
+  font-weight: 600;
+}
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--encre);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tomate);
+  outline-offset: 3px;
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.small {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--encre-douce);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
